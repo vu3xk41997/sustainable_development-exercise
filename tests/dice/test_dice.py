@@ -22,6 +22,10 @@ def test_die_has_six_sides_by_default():
     assert Die().sides == 6
 
 
+def test_hand_has_five_dice_by_default():
+    assert len(Hand().dice) == 5
+
+
 def test_die_needs_at_least_two_sides():
     with pytest.raises(ValueError):
         Die(sides=1)
