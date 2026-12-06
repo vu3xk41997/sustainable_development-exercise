@@ -306,8 +306,10 @@ Some hints:
   works at once.
 - **Item 3** may pass at once, and so may items 5 and 7. A test that passes at once is not red, and if you mark it,
   `XPASS(strict)` tells you so. It is still fine, it confirms the design rather than drives it, but check that it can
-  fail: move the edge of your comparison for a moment (`<` to `<=`, or `>=` to `>`) and see a test go red. Commit the
-  test without a mark, as a green step. It is a good place for `parametrize`.
+  fail: break the code for a moment in the way the new test is meant to catch, and see that test go red, not only an
+  older one. For item 3, turn the comparison around, `<` to `>`; for item 5, write `20` in place of `self.limit`; for
+  item 7, add 1 to the sum you compare with the goal. Undo the change, and commit the test without a mark, as a green
+  step. It is a good place for `parametrize`.
 - **Item 4** is a default value for `limit`.
 - **Item 6** needs the player's score: `game.scores[game.player]` and `game.goal`. Item 7 checks the edge next to it.
   The condition may get longer than the 100 characters ruff allows in this repo: break it over lines inside
