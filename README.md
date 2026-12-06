@@ -1,10 +1,8 @@
 # Methods for Sustainable Programming (DA214A): my exercise repo
+Name: Mei-Yu Chen
+My repo for the modules *Test-Driven Development* and *Sustainable Programming*. It started as a copy of the course template; this README is mine to change.
 
-My repo for the modules *Test-Driven Development* and *Sustainable Programming*. It started as a copy of the course
-template; this README is mine to change.
-
-Start with [01 Lab environment](exercise/01-lab-environment.md), then [02 Get ready](exercise/02-get-ready.md). The
-week plan and the deadlines are in Canvas.
+Start with [01 Lab environment](exercise/01-lab-environment.md), then [02 Get ready](exercise/02-get-ready.md). The week plan and the deadlines are in Canvas.
 
 | Directory or file | Contents |
 |---|---|

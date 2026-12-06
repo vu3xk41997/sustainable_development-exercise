@@ -22,6 +22,7 @@ def test_die_has_six_sides_by_default():
     assert Die().sides == 6
 
 
+# test added for exercise 2
 def test_hand_has_five_dice_by_default():
     assert len(Hand().dice) == 5
 
