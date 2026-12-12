@@ -55,10 +55,32 @@ Which helped you, which got in your way, and which would you keep in your next p
 <!-- Writing tests: what to test, arrange-act-assert, fixtures, parametrize, coverage and what it does not show. -->
 
 ### What I did
+First I went through `src/pig/game.py` and wrote down a list of potential tests. When writing the tests, I started with the game setup, including first player, starting scores, default goal, etc.
+
+Next, I created `FakeDie` class to control the value of each roll, it was more predictable to test the game mechanism using the fake die than relying on chance. Later, I use `parametrize` to test multiple cases at once, as well as testing errors.
+
+Finally, I double checked the list I created in the beginning and coverage report to make sure that all the potential tests are done. In the end, I tested an edge case with exact score as the goal and found a bug, which I fixed.
+
+Check list of potential tests:
+```python
+"""
+To test:
+[X] Is there at least 2 players?
+[X] Does each player has unique name?
+[X] Is goal at least 1?
+[X] Does all players start at 0 points?
+[X] Turn total increase when roll at least 2
+[X] Turn ends when player roll a 1, turn total set to 0 and it's next player's turn
+[X] Turn ends when player hold, turn total is added to player score and it's next player's turn
+[X] If score is more than (including) goal when player hold, the player wins
+"""
+```
 
 ### An open question
+How detail does the tests have to be? Does more tests means better code?
 
 ### What I think now
+Coverage report is a tool to help checking if all lines are tested. However, reaching 100% on coverage report doesn't necessary mean all cases are tested, some corner cases needs to be checked manually. Thus, it's important to go through the code in the beginning to try to think of all cases and double check them in the end to make sure all corner cases are covered.
 
 ## 4 TDD
 
