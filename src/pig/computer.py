@@ -1,11 +1,20 @@
 """Computer players for Pig."""
 
+from pig.game import PigGame
+
 
 class HoldAt:
-    def __init__(self, limit=20):
+    """A computer strategy that rolls until it reaches a chosen turn total.
+
+    The strategy also holds if doing so will win the game.
+    """
+
+    def __init__(self, limit=20) -> None:
+        """Create a strategy with a chosen turn total limit"""
         self.limit = limit
 
-    def wants_to_roll(self, game):
+    def wants_to_roll(self, game: PigGame) -> bool:
+        """Return True if computer should roll, otherwise False"""
         reached_limit = game.turn_total >= self.limit
         holding_wins = game.scores[game.player] + game.turn_total >= game.goal
         return not (reached_limit or holding_wins)
