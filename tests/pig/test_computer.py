@@ -39,8 +39,8 @@ def test_hold_at_20_rolls_when_the_turn_total_is_0(game):
     assert strategy.wants_to_roll(game)
 
 
-@pytest.mark.xfail(strict=True, reason="HoldAt does not hold at limit yet")
-def test_hold_at_20_rolls_when_the_turn_total_is_20(game):
+# @pytest.mark.xfail(strict=True, reason="HoldAt does not hold at limit yet")
+def test_hold_at_20_holds_when_the_turn_total_is_20(game):
     strategy = HoldAt(20)
 
     game.turn_total = 20
