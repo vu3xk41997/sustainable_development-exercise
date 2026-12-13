@@ -73,3 +73,13 @@ def test_holds_at_chosen_limit(game, value):
     game.turn_total = value
 
     assert not strategy.wants_to_roll(game)
+
+
+@pytest.mark.xfail(strict=True, reason="hold limit not set yet")
+def test_holds_below_the_limit_when_holding_wins(game):
+    strategy = HoldAt()
+
+    game.scores[game.player] = 95
+    game.turn_total = 5
+
+    assert not strategy.wants_to_roll(game)
