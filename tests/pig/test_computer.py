@@ -20,7 +20,7 @@ HoldAt
 play_turn
 [X] 8. rolls until the strategy holds, then holds: dice 6, 6, 6, 4 give 22, and it is Betty's turn
 [X] 9. stops on a 1: dice 5, 1 give a score of 0, and it is Betty's turn
-[ ] 10. returns the values it rolled: dice 6, 6, 6, 4 return [6, 6, 6, 4]
+[X] 10. returns the values it rolled: dice 6, 6, 6, 4 return [6, 6, 6, 4]
 [ ] 11. can win the game: score 95, a 6, and Adam has won
 [ ] 12. two computer players play a whole game to the end
 """
@@ -131,10 +131,18 @@ def test_play_turn_stops_on_1(game, fake_die, dice, score):
     assert game.player == "Betty"
 
 
-@pytest.mark.xfail(strict=True, reason="rolled values not saved")
-def test_play_turn_returns_the_values_it_rolled(game, fake_die):
-    game.die = fake_die(6, 6, 6, 4)
+# @pytest.mark.xfail(strict=True, reason="rolled values not saved")
+@pytest.mark.parametrize(
+    ("dice", "expected"),
+    [
+        ([6, 6, 6, 4], [6, 6, 6, 4]),
+        ([5, 4, 3, 1, 2], [5, 4, 3, 1]),
+        ([5, 6, 5, 6, 5], [5, 6, 5, 6]),
+    ],
+)
+def test_play_turn_returns_the_values_it_rolled(game, fake_die, dice, expected):
+    game.die = fake_die(*dice)
 
     rolled_values = play_turn(game, HoldAt(20))
 
-    assert rolled_values == [6, 6, 6, 4]
+    assert rolled_values == expected
