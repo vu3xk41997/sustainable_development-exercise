@@ -129,3 +129,12 @@ def test_play_turn_stops_on_1(game, fake_die, dice, score):
 
     assert game.scores["Adam"] == score
     assert game.player == "Betty"
+
+
+@pytest.mark.xfail(strict=True, reason="rolled values not saved")
+def test_play_turn_returns_the_values_it_rolled(game, fake_die):
+    game.die = fake_die(6, 6, 6, 4)
+
+    rolled_values = play_turn(game, HoldAt(20))
+
+    assert rolled_values == [6, 6, 6, 4]
