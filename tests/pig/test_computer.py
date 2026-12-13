@@ -22,7 +22,7 @@ play_turn
 [X] 9. stops on a 1: dice 5, 1 give a score of 0, and it is Betty's turn
 [X] 10. returns the values it rolled: dice 6, 6, 6, 4 return [6, 6, 6, 4]
 [X] 11. can win the game: score 95, a 6, and Adam has won
-[ ] 12. two computer players play a whole game to the end
+[X] 12. two computer players play a whole game to the end
 """
 
 
@@ -156,3 +156,13 @@ def test_play_turn_can_win_the_game(game, fake_die, score, turn):
     play_turn(game, HoldAt(20))
 
     assert game.winner == "Adam"
+
+
+def test_a_game_between_two_computer_players_ends():
+    game = PigGame(["Adam", "Betty"])
+    players = {"Adam": HoldAt(20), "Betty": HoldAt(25)}
+
+    while not game.is_over():
+        play_turn(game, players[game.player])
+
+    assert game.scores[game.winner] >= 100
