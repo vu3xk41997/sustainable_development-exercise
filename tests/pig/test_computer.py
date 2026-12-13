@@ -113,7 +113,7 @@ def test_play_turn_rolls_until_the_limit_then_holds(game, fake_die, dice, score)
     assert game.player == "Betty"
 
 
-@pytest.mark.xfail(strict=True, reason="stop limit not set yet")
+# @pytest.mark.xfail(strict=True, reason="stop limit not set yet")
 def test_play_turn_stops_on_1(game, fake_die):
     game.die = fake_die(5, 1)
 
