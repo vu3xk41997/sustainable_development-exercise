@@ -55,7 +55,7 @@ Which helped you, which got in your way, and which would you keep in your next p
 <!-- Writing tests: what to test, arrange-act-assert, fixtures, parametrize, coverage and what it does not show. -->
 
 ### What I did
-First I went through `src/pig/game.py` and wrote down a list of potential tests. When writing the tests, I started with the game setup, including first player, starting scores, default goal, etc.
+First I went through [`game.py`](src/pig/game.py) and wrote down a list of potential tests. When writing the tests, I started with the game setup, including first player, starting scores, default goal, etc.
 
 Next, I created `FakeDie` class to control the value of each roll, it was more predictable to test the game mechanism using the fake die than relying on chance. Later, I use `parametrize` to test multiple cases at once, as well as testing errors.
 
@@ -87,10 +87,20 @@ Coverage report is a tool to help checking if all lines are tested. However, rea
 <!-- Test-driven development: red, green, refactor, and what it did to your code and the way you worked. -->
 
 ### What I did
+In this exercise, I started with [`test_computer.py`](tests/pig/test_computer.py) to set up tests, then write code in [`computer.py`](src/pig/computer.py) that pass the tests. Since there are two mechanism in the Pig game, hold as strategy and play a turn. Seperating them in the test is an easier approach. First part of the tests focus on `HoldAt()` strategy and second part focus on `play_turn()`.
+
+Each test can have up to 3 commits, red, green, and refactor. Starting with setting up test case skeloton and expect it to fail (red), write code in actual method to pass the test (green), finally refactor test or method if needed.
+
+Finally, set up a tournament in [`tournament.py`](src/pig/tournament.py) for multiple games between 2 computer with different `HoldAt()` limit.
+
+![Commit records for TDD exercise](img/tdd_commit.png)
+*Figure 1. The commit records for TDD exercise. Including 3 kinds of commit: red, green, and refactor.*
 
 ### An open question
+I use `parametrize` in many tests, sometimes I'm not sure if a test case is necessary and meaningful to have. I want to have more coverage than missing edge cases. How do I find the balance for testing?
 
 ### What I think now
+Writing tests from scratch without existing mechanism/methods can be intimidating. Listing out rules and test cases, dividing responsibility, starting with small and simple can make it easier to progress. Taking it step by step and make sure new implementation doesn't break existing code can ensure good progress.
 
 ## 5 Code that is hard to test
 
